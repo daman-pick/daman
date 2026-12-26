@@ -1,0 +1,300 @@
+{
+ "이름": {
+  "vacuum": [
+   "무선청소기",
+   "진공청소기",
+   "핸디청소기",
+   "스틱청소기",
+   "손청소기",
+   "차이슨"
+  ],
+  "massage-chair": [
+   "마사지의자",
+   "마사지체어",
+   "안마 의자"
+  ],
+  "tableware": [
+   "그릇세트",
+   "식기",
+   "식기세트",
+   "접시",
+   "접시세트",
+   "밥그릇",
+   "국그릇",
+   "도자기그릇",
+   "반상기"
+  ],
+  "coffee-machine": [
+   "커피메이커",
+   "캡슐머신",
+   "캡슐커피머신",
+   "커피기계",
+   "에스프레소머신",
+   "네스프레소"
+  ],
+  "home-grills-best-electric-grill": [
+   "전기불판",
+   "고기불판",
+   "불판",
+   "전기팬",
+   "전기 그릴"
+  ],
+  "home-cookware-best-frying-pan": [
+   "후라이팬",
+   "후라이판",
+   "프라이판",
+   "스텐팬",
+   "스텐프라이팬",
+   "스텐 후라이팬"
+  ],
+  "home-appliances-major-best-dishwasher": [
+   "식세기",
+   "식기세척",
+   "설거지기계"
+  ],
+  "water-purifier": [
+   "얼음정수기",
+   "냉온정수기",
+   "냉정수기",
+   "직수정수기"
+  ],
+  "shaver": [
+   "면도기",
+   "쉐이버",
+   "셰이버",
+   "전동면도기"
+  ],
+  "beauty-oral-best-water-flosser": [
+   "워터픽",
+   "워터피크",
+   "구강세척기",
+   "물치실",
+   "워터플로서",
+   "치아세정기"
+  ],
+  "luggage": [
+   "여행가방",
+   "여행용가방",
+   "여행용캐리어",
+   "트렁크",
+   "슈트케이스",
+   "기내용캐리어",
+   "캐리어가방"
+  ],
+  "earphones": [
+   "무선이어폰",
+   "블루투스이어폰",
+   "에어팟",
+   "버즈",
+   "갤럭시버즈",
+   "이어버드"
+  ],
+  "tablet": [
+   "태블릿PC",
+   "태블릿피씨",
+   "테블릿",
+   "타블렛",
+   "아이패드",
+   "갤럭시탭",
+   "갤탭"
+  ],
+  "ereader": [
+   "이북",
+   "이북리더",
+   "이북리더기",
+   "전자책",
+   "전자책단말기",
+   "전자책리더기",
+   "킨들",
+   "크레마"
+  ],
+  "laptop": [
+   "랩탑",
+   "랩톱",
+   "맥북",
+   "그램",
+   "갤럭시북",
+   "노트북컴퓨터"
+  ],
+  "electronics-tvs-best-general-3": [
+   "컴퓨터모니터",
+   "PC모니터",
+   "컴퓨터화면"
+  ],
+  "electronics-peripherals-best-general": [
+   "무선키보드",
+   "블루투스키보드",
+   "무소음키보드",
+   "기계식키보드",
+   "자판"
+  ],
+  "electronics-phones-best-general-5": [
+   "폴드",
+   "플립",
+   "갤럭시폴드",
+   "갤럭시플립",
+   "Z폴드",
+   "Z플립",
+   "폴드폰",
+   "플립폰",
+   "접는폰",
+   "접는휴대폰",
+   "핸드폰",
+   "휴대폰",
+   "스마트폰"
+  ],
+  "phone-case": [
+   "핸드폰케이스",
+   "휴대폰케이스",
+   "스마트폰케이스",
+   "폰커버",
+   "핸드폰커버"
+  ],
+  "projector": [
+   "빔프로젝터",
+   "빔프로젝트",
+   "빔",
+   "미니빔"
+  ],
+  "electronics-tvs-best-general-2": [
+   "티비",
+   "텔레비전",
+   "텔레비젼",
+   "테레비",
+   "티브이"
+  ],
+  "air-conditioner": [
+   "에어콘",
+   "벽걸이에어컨",
+   "창문형에어컨",
+   "냉방기"
+  ],
+  "baby-carrier": [
+   "힙시트",
+   "아기 띠",
+   "아기힙시트"
+  ],
+  "breast-pump": [
+   "전동유축기",
+   "휴대용유축기",
+   "모유유축기"
+  ],
+  "beauty-devices-best-hair-dryer": [
+   "드라이기",
+   "헤어드라이기",
+   "헤어드라이어",
+   "드라이어"
+  ],
+  "beauty-devices-best-general": [
+   "에어랩",
+   "고데기"
+  ],
+  "electronics-wearables-best-general-3": [
+   "스마트워치",
+   "워치",
+   "애플워치",
+   "갤럭시워치"
+  ],
+  "home-appliances-small-best-food-disposer": [
+   "음식물처리기",
+   "음식물쓰레기처리기"
+  ],
+  "home-bedding-best-pillow": [
+   "베개",
+   "배게",
+   "베게"
+  ],
+  "home-bedding-best-goose-down": [
+   "이불",
+   "구스이불",
+   "겨울이불"
+  ],
+  "baby-care-best-baby-sunscreen": [
+   "선크림",
+   "썬크림"
+  ],
+  "electronics-cameras-best-general-2": [
+   "카메라",
+   "디카",
+   "디지털카메라"
+  ],
+  "electronics-gaming-best-general-2": [
+   "게임기",
+   "닌텐도",
+   "스위치",
+   "플스",
+   "플레이스테이션"
+  ],
+  "home-lighting-best-ceiling-light": [
+   "조명",
+   "전등",
+   "거실등"
+  ],
+  "electronics-printers-best-general-2": [
+   "프린터",
+   "포토프린터",
+   "사진인화기"
+  ],
+  "baby-feeding-best-baby-bottle": [
+   "젖병",
+   "젓병"
+  ],
+  "electronics-phones-best-general-4": [
+   "효도폰",
+   "부모님폰",
+   "핸드폰",
+   "휴대폰",
+   "스마트폰"
+  ],
+  "health-monitors-best-body-composition": [
+   "체중계",
+   "인바디"
+  ],
+  "home-air-best-humidity": [
+   "제습기"
+  ],
+  "electronics-speakers-best-general": [
+   "스피커",
+   "블루투스스피커"
+  ],
+  "beauty-moisturizer-best-general-2": [
+   "아이크림"
+  ],
+  "food-breakfast-transactional-meal-replacement": [
+   "단백질",
+   "프로틴",
+   "단백질쉐이크"
+  ],
+  "home-gym-equipment-brands": [
+   "운동기구",
+   "덤벨"
+  ],
+  "bikes-commuting": [
+   "자전거"
+  ],
+  "fashion-accessories-best-gloves": [
+   "장갑"
+  ],
+  "beauty-lip-best-general": [
+   "틴트",
+   "립틴트"
+  ],
+  "home-storage-best-shelving-hanger-2": [
+   "행거"
+  ],
+  "home-furniture-best-bed-mattress": [
+   "침대",
+   "침대프레임"
+  ],
+  "affordable-mattresses": [
+   "매트리스",
+   "침대"
+  ]
+ },
+ "여럿이라_묻는_말": [
+  "핸드폰",
+  "휴대폰",
+  "스마트폰",
+  "침대"
+ ]
+}

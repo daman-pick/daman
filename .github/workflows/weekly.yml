@@ -1,0 +1,56 @@
+# 매주 월요일 아침 새 주 자료로 맞추고 다시 굽는다. 키는 저장소 Secrets 의 GENRANK_API_KEY 에만 둔다.
+name: weekly
+on:
+  schedule:
+    - cron: "0 1 * * 1" # 한국 시간 월요일 10시
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: 새 주 자료로 맞추기
+        if: github.event_name != 'push'
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: python update.py
+      - uses: actions/upload-artifact@v4 # 읽고 고를 새 단점 후보와 이번에 내린 것. 너무 많이 줄어 멈췄을 때도 올린다
+        if: always() && github.event_name != 'push'
+        with:
+          name: review
+          path: |
+            data/review.txt
+            data/dropped.txt
+      - uses: actions/configure-pages@v5
+        id: pages
+      - run: python build.py
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+      - name: 다 구워진 뒤에 자료를 남긴다
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/quotes.json
+          git diff --cached --quiet || (git commit -m "새 주 자료로 맞춤" && git push)
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deploy

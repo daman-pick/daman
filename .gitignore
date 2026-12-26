@@ -1,0 +1,7 @@
+site/
+data/review.txt
+data/dropped.txt
+src/_*
+__pycache__/
+*.tmp
+.env
