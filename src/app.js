@@ -464,13 +464,13 @@ ${!선물 && 남은.length ? `<section class="keep"><h2>단점을 알고 산다�
         else { await navigator.clipboard.writeText(여기); 알림.textContent = "이 기기에서는 그림을 바로 보낼 수 없어 이 페이지 주소를 복사했습니다."; }
       } catch (x) { if (x.name !== "AbortError") 알림.textContent = "공유하지 못했습니다. 그림으로 저장해서 보내세요."; }
     };
-    const 달말 = 만들("p", { className: "hint", role: "status", textContent: "인터넷으로 산 물건은 보통 받은 날부터 7일 안에 반품을 신청할 수 있습니다. 이틀 남는 날에 다시 보도록 달력 일정을 만들어 드립니다." + (w.뜯 ? " 이런 물건은 뜯거나 쓰면 안 될 수 있으니 뜯기 전에 한 번 더 생각하세요." : "") });
+    const 달말 = 만들("p", { className: "hint", role: "status", textContent: "받은 날부터 7일로 잡은 참고 일정입니다. 판매처의 기한을 확인하세요. 이틀 남는 날에 다시 보도록 달력 일정을 만들어 드립니다." + (w.뜯 ? " 이런 물건은 뜯거나 쓰면 안 될 수 있으니 뜯기 전에 한 번 더 생각하세요." : "") });
     const 달력 = () => {
       if (!받.value) { 받.focus(); 달말.textContent = "물건을 받는 날을 먼저 골라 주세요."; return; }
       if (며칠(받.value) < 3) { 달말.textContent = "받은 날부터 5일이 지났습니다. 아래 「그날 볼 페이지 열기」로 지금 바로 다시 보세요."; return; }
       남기기(); const d = 더(new Date(받.value), 5), s = 틀(d).replace(/-/g, ""), 글 = t => t.replace(/([\\,;])/g, "\\$1");
       내리(new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//daman//KO", "BEGIN:VEVENT", `UID:${w.s}-${섞은값(w.이름)}-${s}@daman`, `DTSTAMP:${s}T000000Z`, `DTSTART:${s}T200000`, `DTEND:${s}T201500`, `SUMMARY:${글(온이름())} 단점, 참을 만한가`, `DESCRIPTION:${글(`반품을 신청할 수 있는 날이 이틀 남았습니다. ${주소()}`)}`, `URL:${주소()}`, "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:단점 다시 보기", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n")], { type: "text/calendar" }), "단점-다시-보기.ics");
-      달말.textContent = `${읽(d)} 저녁 8시 일정 파일을 만들었습니다. 받은 파일을 열면 달력에 들어갑니다. 파일이 안 보이면 「그날 볼 페이지 열기」를 눌러 그 주소를 남겨 두세요.`;
+      달말.textContent = `${읽(d)} 저녁 8시 일정 파일을 만들었습니다. 7일로 잡은 참고 일정이니 판매처의 기한을 확인하세요. 받은 파일을 열면 달력에 들어갑니다. 파일이 안 보이면 「그날 볼 페이지 열기」를 눌러 그 주소를 남겨 두세요.`;
     };
     const 머리 = 만들("h2", { textContent: "단점을 알고 산다는 각서입니다." });
     끝.hidden = false;
