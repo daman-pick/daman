@@ -354,7 +354,7 @@ ${나간것 ? `<h2 class="sectionHead">${선물 ? 이가 + " 뺀 물건의 원�
 ${선물 && 비뺀.length ? `<h2 class="sectionHead">비슷해서 뺀 물건의 원래 말</h2><section class="book muted">${뺀글(비뺀)}</section>` : ""}
 ${안물은.length ? `<section class="buyer"><h2>여쭤보지 않은 물건 ${안물은.length}개</h2><p>${who}께서 답하시기 어려운 말만 있어서 뺐어요.</p>${안물은.map(i => `<article><h3>${esc(물[i].이름)}${꼴(물[i])}</h3>${[...물[i].단점, ...물[i].뺀].map(d => 근거(d, undefined, 가린까닭(d))).join("")}</article>`).join("")}</section>` : ""}
 ${갈.length ? `<p class="hint kinds">같은 종류의 단점이 붙은 다른 물건: ${갈.map(([k, n]) => `<a href="${root}con/${k}/">${esc(n)}</a>`).join(" · ")}</p>` : ""}
-<p class="end">AI가 한 말이라 틀릴 수 있어요. 사기 전에 상품 설명에서 한 번 더 확인해 주세요.${주 && (오늘() - new Date(주)) / 하루 >= 7 ? " AI의 답은 매주 바뀌어서, 「답 원문」을 열면 새 주 답이 나와 이 문장이 안 보일 수 있어요." : ""}</p>
+<p class="end">AI가 한 말이라 틀릴 수 ${남은.length ? "있고, 남은 물건에도 AI가 말하지 않은 단점이 있을 수 " : ""}있어요. 사기 전에 상품 설명에서 한 번 더 확인해 주세요.${주 && (오늘() - new Date(주)) / 하루 >= 7 ? " AI의 답은 매주 바뀌어서, 「답 원문」을 열면 새 주 답이 나와 이 문장이 안 보일 수 있어요." : ""}</p>
 ${남겼나 ? "" : '<p class="note">이 기기에서 기록을 저장할 수 없어요. 다시 보려면 이 주소를 보관해 주세요.</p>'}
 <div class="actions">${선물 && 미 ? "" : 선물 ? 단추("editAgain", "다시 여쭤보기", "link") + (번 ? 단추("revise", "번호 다시 고르기", "link") : 단추("manual", "번호로 답 넣기", "link")) : 받음 ? 단추("mine", "나도 골라 보기", "link") : 단추("revise", "다시 고르기", "link") + 단추("send", "이 결과 보내기", "link") + 단추("save", "그림으로 저장", "link")}<a class="link" href="${root}">처음으로</a></div>
 <p class="note" id="status" role="status">${s.p !== "d" || !나간.length ? "" : 기억됨 ? "싫다고 한 말은 이 기기에만 기억해 둬요. 첫 화면에서 지울 수 있어요." : "이 기기에 저장할 수 없어요. 다시 보려면 이 주소를 보관해 주세요."}</p>
