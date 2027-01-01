@@ -165,7 +165,7 @@ def 껍데기(길, 제목, 설명, 몸, 그림="og/home.png", 깊이=0, 더="", 
 <meta property="og:title" content="{e(제목)}"><meta property="og:description" content="{e(설명)}">
 <meta property="og:image" content="{절대(그림)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{'#e1f6ec' if 몸꼴 == 'front' else '#ffffff'}"><meta name="referrer" content="no-referrer"><link rel="icon" href="{밑}assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{밑}assets/style.css"><script>document.documentElement.className="js"</script>{더}</head>
+<link rel="stylesheet" href="{밑}assets/style.css"><script>document.documentElement.className="js"</script><script type="application/json" id="messages">{json.dumps(알림말, ensure_ascii=False)}</script>{더}</head>
 <body{f' class="{몸꼴}"' if 몸꼴 else ''} data-root="{뿌리}" data-week="{max(q["주"] for q in 자료)}"><a class="skip" href="#main">본문으로</a>
 {머리칸}<main id="main" tabindex="-1">{몸}</main>
 <footer><p>출처: <a href="https://www.genrank.com">GenRank.com</a>{출처 or "."} 문장은 AI가 한 말입니다. 맞는지는 사기 전에 상품 화면에서 확인하세요.</p><p>단점 문장은 저희가 골라낸 것입니다. GenRank.com의 순위나 평가가 아닙니다.</p><p>{주글(max(q["주"] for q in 자료))}까지 받은 답입니다. <a href="{밑}about/#update">월요일마다 새로 받습니다.</a></p>
@@ -382,6 +382,7 @@ def 고름몸(키, 이름, qs, 덧=""):
 <h1>{e(이름)}, 싫은 것만 골라요</h1>
 <p class="lead">AI가 추천하면서 붙인 단점입니다.</p>
 {덧}<ol class="items">{줄}</ol>
+<p class="lead">고른 뒤에는 남은 물건마다 「가격 찾아보기」와 「각서 쓰기」가 나옵니다. 각서를 쓴 물건은 반품 기한이 이틀 남는 날을 「달력에 넣기」로 남길 수 있습니다.</p>
 <p class="src">{원문}</p>
 </article></div>
 {자료칸(키)}"""
@@ -447,6 +448,10 @@ def 물음출처(키, 가려):
     return f"의 물음 {셈} 개({고리}). 이 {셈} 곳을 누르면 물건 이름이 보입니다."
 
 
+# 빈 결과, 느림, 오류를 알리는 글(화면에 뜨는 글 그대로). app.js 도 이 글을 쓴다
+알림말 = json.loads((여기 / "src/messages.json").read_text(encoding="utf8"))
+
+
 def 가린목록(키, 이름도=False):
     """부탁과 답장 쪽 첫 HTML에 들어가는 글: 받을 분께 보일 말만(이름과 값이 든 말은 이미 뺀 것). 자바스크립트가 켜지면 숨고 누르는 화면이 나온다.
     이름도 = 답장 쪽. 보낸 분이 여는 쪽이라 물건 이름을 함께 적는다."""
@@ -455,14 +460,14 @@ def 가린목록(키, 이름도=False):
         for x in d["단점"]:
             if not x["숨"]:
                 때 = re.sub(r"^\d+년 ", "", x["주"])
-                줄.append(f'<li>{"<b>" + e(d["이름"]) + "</b>: " if 이름도 else ""}{e(x["g"] or x["gm"])} <small>{e(x["a"])}의 답, {e(때)}</small></li>')
+                줄.append(f'<li>{"<b>" + e(d["이름"]) + "</b>: " if 이름도 else ""}{e(x["g"] or x["gm"])} <small><a href="{e(x["원"])}">{e(x["a"])}의 답, {e(때)}</a></small></li>')
     return "".join(줄)
 
 
 def 물음쪽(키, 이름):
     """받을 분께 물어보는 쪽(보낼 물건 고르기 · 받을 분 화면 · 보낼 답). 카톡 미리보기는 주소의 # 뒤를 모르므로 제목과 그림에 물건 이름과 값을 넣지 않는다."""
     return 껍데기(f"ask/{짧은키(키)}/", f"{이름}, 싫은 것만 눌러 주세요", f"{이름} 단점만 모았어요. 물건 이름과 값은 일부러 가렸어요.",
-                f'<div id="app"><article class="sheet static"><h1>{e(이름)} 중에서 싫은 것만 눌러 주세요</h1><p class="lead">AI가 추천하면서 붙인 단점이에요. 물건 이름과 값은 일부러 가렸어요. 누르는 화면은 자바스크립트를 켜야 열려요.</p><ul>{가린목록(키)}</ul></article></div>\n{자료칸(키)}', f"og/ask-{짧은키(키)}.png", 2, 출처=물음출처(키, True))
+                f'<div id="app"><article class="sheet static"><h1>{e(이름)} 중에서 싫은 것만 눌러 주세요</h1><p class="lead">AI가 추천하면서 붙인 단점이에요. 물건 이름과 값은 일부러 가렸어요. 누르는 화면은 자바스크립트를 켜야 열려요. 말마다 붙은 「…의 답」을 누르면 GenRank.com 원문이 열리고 물건 이름이 보여요.</p><ul>{가린목록(키)}</ul></article></div>\n{자료칸(키)}', f"og/ask-{짧은키(키)}.png", 2, 출처=물음출처(키, True))
 
 
 def 답쪽(키, 이름):
@@ -720,20 +725,24 @@ def 첫쪽(시안="B"):
     몸 = f"""{머리}
 <div class="below"><section class="mine" id="mine" hidden><h2>내 각서</h2><ul></ul><p class="hint">남은 날은 인터넷으로 산 물건의 보통 기한(받은 날부터 7일)으로 셌습니다.</p></section>
 <section class="mine" id="nope" hidden data-con="{갈수}"><h2>내가 싫다고 한 것</h2><ul></ul><p class="kinds"></p><p class="hint">이 기기에만 남아 있습니다. 어디로도 보내지 않습니다. 다른 물건을 고를 때 같은 종류의 단점이 나오면 알려 드립니다.</p><button type="button" class="redo">기억 지우기</button></section>
+<section class="ex next"><h2>물건이 남으면</h2><ol><li><b>가격 찾아보기</b> 남은 물건마다 붙어 있습니다. 누르면 구글 검색이 새 창으로 열립니다.</li><li><b>각서 쓰기</b> 내가 쓸 물건이면 단점을 알고 산다고 서명해 그림으로 남깁니다.</li><li><b>달력에 넣기</b> 각서에 받는 날을 적으면, 반품 기한이 이틀 남는 날에 다시 보게 해 드립니다.</li></ol></section>
 {예}
 <div class="all" id="all"><h2 class="allh">다른 물건도 있습니다</h2>{건너}{찾는}{합목}{목}</div>
 <section class="fact"><p class="big">AI 두 곳 이상의 답에 나온 물건의 단점 {여럿:,}개 가운데 <strong><a href="count/">{하나:,}개</a>는 한 곳의 답에서만</strong> 찾았습니다.</p>
 <p><a href="count/">{하나:,}개에 넣은 문장과 뺀 문장 모두 보기</a></p>
 <p>여기 실은 문장으로 센 수입니다. 다른 곳이 비슷한 말을 했지만 싣지 않은 것도 섞여 있습니다.</p>
 {한곳예()}{확인말}
-<p class="note">여기 실은 것은 물건 {물:,}가지의 단점 {단:,}개입니다. 위의 {여럿:,}개는 그 가운데 AI 여섯 곳 중 두 곳 이상이 말한 물건의 단점입니다. {받은주()} <a href="about/">세는 방법</a>. 출처: <a href="https://www.genrank.com">GenRank.com</a></p>
-<p class="note">남은 물건은 「단점을 알고 산다」는 각서로 남길 수 있고, 반품 기한이 이틀 남는 날에 다시 보게 해 드립니다.</p></section></div>"""
+<p class="note">여기 실은 것은 물건 {물:,}가지의 단점 {단:,}개입니다. 위의 {여럿:,}개는 그 가운데 AI 여섯 곳 중 두 곳 이상이 말한 물건의 단점입니다. {받은주()} <a href="about/">세는 방법</a>. 출처: <a href="https://www.genrank.com">GenRank.com</a></p></section></div>"""
     return 껍데기("", "다만, | AI 추천에 작게 붙은 단점만 보고 물건 고르기", f"결제하기 전에 여는 곳. AI의 추천 답에 나온 물건 {물:,}가지의 단점을 원문 그대로 모았습니다. 사려는 물건을 고르고 싫은 단점만 빼면 남은 물건의 이름이 나옵니다. 선물이면 이름과 값을 가리고 받을 분께 물어볼 수 있습니다.", 몸, 머리칸="", 몸꼴="front")
 
 
 def 각서쪽():
     return 껍데기("memo/", "그 단점, 써 보니 어떤가요? | 다만,", "사기 전에 알았던 단점을 써 본 뒤 다시 봅니다. 못 참겠으면 반품 기한 안에 보낼 말을 만들어 드립니다.",
                 '<article class="sheet" id="memo"><h1>그 단점, 써 보니 어떤가요?</h1><p id="memo-state" role="status">각서를 여는 중입니다. 몇 초가 지나도 그대로면 화면을 새로 고쳐 주세요.</p><div id="memo-body"></div><noscript><p>이 페이지는 자바스크립트를 켜야 열립니다.</p></noscript></article>', "og/memo.png", 1)
+
+
+def 안내줄():
+    return "".join(f"<li>{e(k)}: 「{e(v)}」</li>" for k, v in ((k, v.replace("{주}", re.sub(r"^\d+년 ", "", 날(max(q["주"] for q in 자료))))) for k, v in 알림말.items()) if k != "다시 받는 단추")
 
 
 def 방법쪽():
@@ -756,6 +765,7 @@ def 방법쪽():
 <h2>읽는 법</h2><p>단점 문장은 저희가 골라낸 것입니다. GenRank.com의 순위나 평가가 아닙니다.</p><p>AI가 한 말이라 틀릴 수 있습니다. 단점이 적은 물건이 더 좋은 물건이라는 뜻도 아닙니다. AI가 말하지 않은 단점이 더 있을 수 있습니다.</p>
 <p>AI의 답은 매주 바뀝니다. 그래서 문장마다 AI가 답한 주를 적습니다. 이번 주 답에도 같은 문장이 있으면 날짜를 새로 적고, 없으면 지난 날짜 그대로 두었다가 4주가 지나면 내립니다. 지난주 문장은 지금 GenRank.com에서 안 보일 수 있습니다.</p>
 <h2 id="update">새로 받는 때</h2><p>이 사이트는 여실 때마다 GenRank.com을 부르지 않습니다. 매주 월요일 오전 10시쯤 한 번 받은 답에서 골라 저장해 둔 단점을 보여 드립니다. 그래서 그쪽이 느리거나 멈춰 있어도 이 사이트는 열립니다.</p><p>받다가 실패하면 앞서 받은 것을 그대로 둡니다. 16일 넘게 새로 받지 못하면 모든 쪽 맨 위에 「새 주 자료를 아직 못 받았습니다」라고 적습니다. 찾으시는 물건이 없으면 없다고 적고, 「전체 보기」에서 고르시라고 안내합니다.</p>
+<h2 id="empty">비었거나 느리거나 안 될 때</h2><p>화면에 이렇게 적어 알려 드립니다.</p><ul>{안내줄()}</ul><p>자료를 못 받았을 때는 「{e(알림말["다시 받는 단추"])}」 단추가 함께 나옵니다.</p>
 <h2>반품 기한</h2><p>인터넷으로 산 물건은 보통 받은 날부터 7일 안에 반품(청약철회)을 말할 수 있습니다. 써서 가치가 크게 줄었거나 주문 제작한 물건처럼 안 되는 때도 있습니다. <a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=835&amp;itrfldNo=4&amp;itritmNo=1&amp;itrrlNo=2">찾기쉬운 생활법령정보에서 확인하기</a></p>
 <p>받은 물건이 광고나 계약 내용과 다르면 기한이 더 깁니다. 받은 날부터 3개월 안이면서, 그 사실을 안 날이나 알 수 있었던 날부터 30일 안입니다. <a href="https://www.consumer.go.kr/user/bbs/consumer/380/940/bbsDataView/3594.do">소비자24의 해석 보기</a></p>
 <h2>남기지 않는 것</h2><p>서명은 저장하는 그림에만 들어갑니다. 고른 물건과 단점은 이 기기의 브라우저에만 남습니다. 「공유하기」를 누르면 그때만 각서 그림을 고른 앱으로 보냅니다. <a href="../memo/">내 각서</a>에서 지울 수 있습니다. 싫다고 한 물건과 그 단점도 이 기기에만 기억해 두고, <a href="../">첫 화면</a>의 「기억 지우기」로 지웁니다. 「가격 찾아보기」를 누르면 그 물건 이름으로 구글 검색이 새 창에서 열립니다. 누르기 전에는 어디로도 보내지 않습니다. 받을 분께 물어볼 때 부르는 이름과 고른 답은 주소의 # 뒤에만 담깁니다. 이 부분은 서버로 가지 않고, 저희는 받지도 저장하지도 않습니다. 주소를 받은 사람은 그 이름을 볼 수 있습니다. 받은 답은 그 기기의 브라우저에 남고 첫 화면에서 지울 수 있습니다. 달력에 넣는 주소에는 질문과 물건 이름, 받는 날만 들어갑니다.</p></article>""", "og/about.png", 1)

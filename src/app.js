@@ -6,6 +6,8 @@ const 만들 = (t, 속 = {}, ...안) => {
   for (const k in 속) k in n ? n[k] = 속[k] : n.setAttribute(k, 속[k]);
   n.append(...안); return n;
 };
+// 빈 결과, 느림, 오류를 알리는 글. src/messages.json 한 곳에 있고 build.py 가 쪽마다 머리에 넣는다
+const 알림말 = JSON.parse($("#messages").textContent);
 const root = document.body.dataset.root, 하루 = 864e5;
 const 틀 = d => d.toISOString().slice(0, 10);
 const 오늘 = () => { const d = new Date(); return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); };
@@ -28,7 +30,7 @@ const 남말 = m => { if (!m.받) return "받는 날을 아직 안 정했습니�
 
 /* 주마다 받는 자료가 16일 넘게 새로 오지 않았으면 알린다 */
 const 주 = document.body.dataset.week;
-if (주 && (오늘() - new Date(주)) / 하루 > 16) $("main").prepend(만들("p", { className: "stale", role: "status", textContent: `새 주 자료를 아직 못 받았습니다. 아래 문장은 ${읽(new Date(주))} 주까지 받은 답입니다.` }));
+if (주 && (오늘() - new Date(주)) / 하루 > 16) $("main").prepend(만들("p", { className: "stale", role: "status", textContent: 알림말["새 주 자료가 16일 넘게 안 왔을 때"].replace("{주}", 읽(new Date(주))) }));
 
 /* 첫 쪽: 내가 쓴 각서 */
 const 내 = $("#mine");
@@ -104,7 +106,7 @@ if (갈칸) {
   const 적은대로 = (선물, 가) => {
     if (!f.value.trim()) return 가();
     const 맞 = 찾기(f.value), i = 적은갈래(), 멈 = t => { f.oninput(); $("p", 찾).textContent = t; f.focus(); };
-    if (i < 0) return !선물 && 맞.length === 1 ? void (location.href = 맞[0].href) : 멈(맞.length === 1 ? "이 물건은 내가 쓸 때만 고를 수 있어요. 선물할 물건은 위에서 먼저 골라 주세요." : 맞.length ? "이 가운데 어느 것인지 먼저 눌러 주세요." : "그 물건은 아직 없어요. 위에서 물건을 먼저 골라 주세요.");
+    if (i < 0) return !선물 && 맞.length === 1 ? void (location.href = 맞[0].href) : 멈(맞.length === 1 ? "이 물건은 내가 쓸 때만 고를 수 있어요. 선물할 물건은 위에서 먼저 골라 주세요." : 맞.length ? "이 가운데 어느 것인지 먼저 눌러 주세요." : 알림말["찾는 물건이 없을 때"]);
     if (선물 && !갈래[i].선물) return 멈("이 물건은 내가 쓸 때만 고를 수 있어요. 선물할 물건은 위에서 먼저 골라 주세요.");
     고름(i); 비움(); 가();
   };
@@ -240,7 +242,7 @@ if (앱 && 자칸) {
       const w = 물[i], n = s.ids.indexOf(i) + 1;
       return `<article class="${n ? "" : "out"}"><div class="between"><span class="n">${n ? n + "번" : "—"}</span><h3>${esc(w.이름)}</h3>${단추("include", n ? "빼기" : "다시 넣기", "switch", `data-i="${i}" aria-label="${esc(w.이름)} ${n ? "빼기" : "다시 넣기"}"`)}</div>${받줄(i).map(j => {
         const d = w.단점[j], g = d.받갈.find(t => 전.has(t));
-        return `<p class="note">${esc(받말(d))}</p>${g ? `<p class="past">지난번에 ${가(s.who)} ${esc(g)}을 싫다고 하셨어요.</p>` : ""}`;
+        return `<p class="note">${esc(받말(d))} <a class="srcLink" href="${esc(d.원)}" target="_blank" rel="noopener" aria-label="${esc(d.a)}의 답 원문 보기: ${esc(받말(d).slice(0, 20))}">원문</a></p>${g ? `<p class="past">지난번에 ${가(s.who)} ${esc(g)}을 싫다고 하셨어요.</p>` : ""}`;
       }).join("")}</article>`;
     }).join("");
   };
@@ -339,7 +341,7 @@ ${단추("revise", "다시 고르기", "link")}</div>`; };
     const 비줄 = ([i, j], 할, 말, 덧 = "") => `<div class="likeRow">${표(s.ids.indexOf(i) + 1)}<b>${esc(물[i].이름)}</b>${단추(할, 말, "switch", `data-i="${i}" aria-label="${esc(물[i].이름)} ${말}"`)}<p>「${esc(선물 ? 받말(물[i].단점[j]) : 물[i].단점[j].e || 물[i].단점[j].t)}」${덧}</p></div>`;
     const 비상자 = (더뺀.length && !받음 ? `<section class="like out" aria-label="비슷해서 뺀 것">${더뺀.map(x => 비줄(x, "like-undo", "되돌리기", '<span class="tag">비슷해서 뺐어요</span>')).join("")}</section>` : "")
       + (후보.length ? `<section class="like" id="like"><h2>${후보.length}개에도 비슷한 말이 있어요</h2><p>${선물 ? `${이가} 누르지는 않으셨어요. 뺄지는 직접 정하세요.` : "싫다고 하신 것과 같은 뜻이에요."}</p>${후보.map(x => 비줄(x, "like-one", "빼기")).join("")}${후보.length > 1 && 후보.length < 남은.length ? 단추("like-all", `이 ${후보.length}개도 빼기`, "primary") : ""}</section>` : "");
-    const 없음 = 다뺌 ? `<p>${선물 && 더뺀.length ? "남은 것이 없어요. 비슷해서 뺀 것을 되돌리거나 다른 물건으로 여쭤보세요." : 선물 ? "이번에는 고르지 않아도 괜찮아요. 다른 물건으로 여쭤볼까요?" : 받음 ? "" : "뺀 것은 그대로 보여 드려요. 아까운 것만 되돌리면 돼요."}</p>${s.p === "d" ? 단추("revise", "다시 고르기", "primary mt") : ""}<a class="${s.p === "d" ? "link" : "primary"} mt" href="${root}">다른 물건 고르기</a>` : "";
+    const 없음 = 다뺌 ? `<p>${선물 && 더뺀.length ? 알림말["싫은 것을 다 빼서 남은 것이 없을 때"] : 선물 ? "이번에는 고르지 않아도 괜찮아요. 다른 물건으로 여쭤볼까요?" : 받음 ? "" : "뺀 것은 그대로 보여 드려요. 아까운 것만 되돌리면 돼요."}</p>${s.p === "d" ? 단추("revise", "다시 고르기", "primary mt") : ""}<a class="${s.p === "d" ? "link" : "primary"} mt" href="${root}">다른 물건 고르기</a>` : "";
     const 가린까닭 = d => d.숨 === "값" ? `값 이야기라 ${who}께는 가린 말` : d.숨 === "이름" ? `이름이 들어 있어 ${who}께는 가린 말` : d.숨 === "폰" ? `폰에 따라 달라요. ${who} 폰이 어느 회사 것인지 확인하세요` : "";
     const 남은것 = 남은.map(i => { const w = 물[i]; return `<article><h3 class="${선물 ? "kept" : "reveal"}">${표(s.ids.indexOf(i) + 1)}<span>${esc(w.이름)}${꼴(w)}</span></h3>
 ${선물 ? 받줄(i).map(j => 근거(w.단점[j], w.단점[j].g)).join("") + w.단점.filter(d => d.숨).map(d => 근거(d, d.숨 === "겹침" ? "" : d.e, 가린까닭(d))).join("") : w.단점.map(d => 근거(d)).join("")}${w.뺀.map(d => 근거(d, "", 뺀말)).join("")}${w.한곳 && !선물 ? `<p class="only">${esc(w.한곳)}</p>` : ""}
@@ -366,7 +368,7 @@ ${!선물 && 남은.length ? `<section class="keep"><h2>단점을 알고 산다�
     if (s.p === "who") return q.선물 ? `<h1>누구께 여쭤볼까요?</h1><p class="sub">${esc(q.주제)}의 단점만 보여 드리고 싫은 것을 여쭤봐요. 이름과 값은 가려요.</p><div class="mt">${(q.부모 ? [["mom", "엄마"], ["dad", "아빠"]] : []).map(([할, n]) => 단추(할, `<b>${n}</b><span>${n}께 물어보기 ${화살}</span>`, "row")).join("")}${단추("other", `<b>다른 분</b><span>이름 적고 물어보기 ${화살}</span>`, "row")}</div>` : `<div class="empty"><h1>이 물건은 내가 쓸 때만 고를 수 있어요</h1><a class="primary" href="${root}${q.k}/">직접 고르기</a></div>`;
     if (s.p === "none") return `<div class="empty"><h1>받은 답이 여기서 열려요</h1><p>카톡으로 받은 주소를 끝까지 눌러 열어 주세요.</p><a class="primary" href="${root}">처음부터 고르기</a></div>`;
     const 옛 = s.p === "stale";
-    return `<div class="empty"><h1>${옛 ? "그 사이 내용이 바뀌었어요" : "주소를 다시 확인해 주세요"}</h1><p>${옛 ? 집 === "self" ? "전에 본 문장이나 번호가 지금과 다를 수 있어요. 새로 골라 주세요." : "지금 번호와 전에 본 물건이 다를 수 있어요. 새 주소로 다시 여쭤보세요." : "받은 주소를 끝까지 복사해 열어 주세요."}</p>${집 === "self" ? 단추("mine", "여기서 다시 고르기", "primary") : `<a class="primary" href="${root}">처음부터 고르기</a>`}</div>`;
+    return `<div class="empty"><h1>${옛 ? 알림말["주소가 옛것일 때"] : 알림말["주소가 잘렸을 때"]}</h1><p>${옛 ? 집 === "self" ? "전에 본 문장이나 번호가 지금과 다를 수 있어요. 새로 골라 주세요." : "지금 번호와 전에 본 물건이 다를 수 있어요. 새 주소로 다시 여쭤보세요." : "받은 주소를 끝까지 복사해 열어 주세요."}</p>${집 === "self" ? 단추("mine", "여기서 다시 고르기", "primary") : `<a class="primary" href="${root}">처음부터 고르기</a>`}</div>`;
   };
 
   const 그리 = (그대로 = false, 적기 = true) => {
@@ -544,9 +546,9 @@ if (메) {
     칸.replaceChildren(); 상.textContent = "각서를 불러오는 중입니다.";
     let m = 옛().find(x => x.s === s && x.이름 === 이름); const 내것 = !!m;
     if (!m) {
-      const 늦 = setTimeout(() => 상.textContent = "연결이 느립니다. 조금만 기다려 주세요.", 4000);
+      const 늦 = setTimeout(() => 상.textContent = 알림말["자료가 4초 넘게 안 올 때"], 4000);
       try { const r = await fetch(root + "data.json"); if (!r.ok) throw 0; const q = (await r.json())[s], w = q && q.물건.filter(x => 이름.startsWith(x.이름)).sort((a, b) => b.이름.length - a.이름.length)[0]; if (w) m = { s, 이름, 원: q.원, 단점: w.단점, 뜯: q.뜯 }; }
-      catch { return 상.replaceChildren("각서를 불러오지 못했습니다. ", 만들("button", { type: "button", textContent: "다시 불러오기", onclick: 보이기 })); }
+      catch { return 상.replaceChildren(알림말["자료를 못 받았을 때"] + " ", 만들("button", { type: "button", textContent: 알림말["다시 받는 단추"], onclick: 보이기 })); }
       finally { clearTimeout(늦); }
       if (!m) return 상.replaceChildren("이 기기에 남은 각서가 아니고, 지금 자료에도 없는 물건입니다. ", 만들("a", { href: root, textContent: "물건 고르러 가기" }));
     }
